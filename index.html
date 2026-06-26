@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respirar é Viver — Um Futuro mais Verde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --marinho: #173C72;
+      --azul: #3E84C0;
+      --verde: #5DA03C;
+      --verdeEsc: #4A8431;
+      --verdeClaro: #93C56C;
+      --papel: #F6FAFD;
+      --bruma: #E6F1F8;
+      --brumaVerde: #ECF5E4;
+      --borda: #D9E6EF;
+      --tinta: #2A3B47;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--tinta);
+      background: var(--papel);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      padding: 28px 26px 30px;
+      background: radial-gradient(125% 85% at 50% -10%, var(--bruma) 0%, var(--papel) 62%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .eyebrow b {
+      color: var(--verde);
+    }
+
+    .art {
+      width: 210px;
+      max-width: 70%;
+      margin: 0 auto 4px;
+      aspect-ratio: 200 / 210;
+    }
+
+    .lt-svg {
+      transform-origin: 50% 100%;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .lt-leaf {
+      animation: bud 5s ease-in-out infinite;
+    }
+
+    @keyframes bud {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 29px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--marinho);
+      margin-top: 6px;
+    }
+
+    h1 .verde {
+      color: var(--verde);
+    }
+
+    .sub {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #4a5a64;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .sub b {
+      color: var(--verde);
+    }
+
+    /* ─── DADOS ─── */
+    .dados {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 22px 22px 0;
+    }
+
+    .dado {
+      background: linear-gradient(135deg, var(--bruma) 0%, var(--brumaVerde) 100%);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .dado .numero {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.1;
+      color: var(--marinho);
+      margin-bottom: 8px;
+    }
+
+    .dado .desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #4a5a64;
+    }
+
+    /* ─── INFO ─── */
+    .info {
+      margin: 18px 22px 0;
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(23, 60, 114, 0.05);
+    }
+
+    .info .it {
+      flex: 1;
+      padding: 0 4px;
+    }
+
+    .info .lbl {
+      font-size: 11px;
+      color: #7d8e98;
+      margin-bottom: 3px;
+    }
+
+    .info .val {
+      font-family: 'DM Sans';
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--marinho);
+      line-height: 1.25;
+    }
+
+    .info .sep {
+      width: 1px;
+      align-self: stretch;
+      background: var(--borda);
+    }
+
+    /* ─── PARALLEL CARDS ─── */
+    .par {
+      padding: 28px 22px 4px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 18px 18px 18px 16px;
+      border-left: 4px solid var(--verde);
+    }
+
+    .card.azul {
+      border-left-color: var(--azul);
+    }
+
+    .card .ic {
+      font-size: 23px;
+    }
+
+    .card h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--marinho);
+      margin: 8px 0 4px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #41525a;
+    }
+
+    /* ─── BODY ─── */
+    .body {
+      padding: 24px 26px 0;
+    }
+
+    .body .lead {
+      font-family: 'Fraunces', serif;
+      font-size: 19px;
+      line-height: 1.42;
+      color: var(--marinho);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .body p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #34454d;
+    }
+
+    /* ─── PLANTIO ─── */
+    .plant {
+      margin: 24px 22px 0;
+      background: var(--bruma);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+
+    .plant .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .plant h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 19px;
+      color: var(--marinho);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .plant-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #3f5158;
+      margin-bottom: 12px;
+    }
+
+    .arvores {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--verdeEsc);
+    }
+
+    .plant .quote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--marinho);
+      border-left: 3px solid var(--verde);
+      padding-left: 12px;
+      margin-top: 6px;
+    }
+
+    /* ─── GESTOS ─── */
+    .gestos {
+      padding: 24px 22px 4px;
+    }
+
+    .gtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin: 0 4px 12px;
+    }
+
+    .grow {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 13px 4px;
+      border-top: 1px solid var(--borda);
+    }
+
+    .grow:first-of-type {
+      border-top: none;
+    }
+
+    .grow .gi {
+      font-size: 22px;
+      flex: none;
+      width: 30px;
+      text-align: center;
+    }
+
+    .grow h4 {
+      font-size: 15px;
+      color: var(--marinho);
+      font-weight: 700;
+    }
+
+    .grow span {
+      font-size: 13.5px;
+      color: #5e6f78;
+    }
+
+    /* ─── CTA ─── */
+    .cta {
+      margin: 24px 22px 0;
+      background: var(--brumaVerde);
+      border: 1px solid #D6E8C6;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .selo {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--marinho);
+    }
+
+    .selo .verde {
+      color: var(--verde);
+    }
+
+    .cta small {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #5a6b62;
+    }
+
+    .cta small b {
+      color: var(--verdeEsc);
+    }
+
+    .share {
+      margin-top: 18px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      background: var(--verde);
+      color: #0E2A0E;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .share:hover {
+      background: var(--verdeClaro);
+    }
+
+    .share:active {
+      transform: scale(0.97);
+    }
+
+    .share:focus-visible {
+      outline: 3px solid var(--azul);
+      outline-offset: 2px;
+    }
+
+    .fb {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--verdeEsc);
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* ─── FOOTER ─── */
+    .sig {
+      padding: 28px 26px 38px;
+      text-align: center;
+    }
+
+    .sig .real {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9aa9b2;
+      margin-bottom: 10px;
+    }
+
+    .sig .orgs {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--marinho);
+      font-weight: 600;
+    }
+
+    .sig .gov {
+      font-size: 11.5px;
+      color: #7d8e98;
+      margin-top: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lt-svg, .lt-leaf {
+        animation: none;
+      }
+      .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="eyebrow">Respirar é Viver · <b>Um Futuro mais Verde</b></div>
+      <div class="art">
+        <svg viewBox="0 0 200 210" width="100%" height="100%" role="img" aria-label="Pulmões desenhados como uma árvore" class="lt-svg">
+          <defs>
+            <linearGradient id="lobo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="var(--azul)" stop-opacity="0.16" />
+            </linearGradient>
+          </defs>
+          <g class="lt-lobes">
+            <path d="M96 64 C66 60 44 80 42 114 C40 142 56 162 80 160 C92 159 96 146 96 124 Z" fill="url(#lobo)" />
+            <path d="M104 64 C134 60 156 80 158 114 C160 142 144 162 120 160 C108 159 104 146 104 124 Z" fill="url(#lobo)" />
+          </g>
+          <g class="lt-branches" fill="none" stroke="var(--marinho)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 16 L100 74" stroke-width="7" />
+            <path d="M100 74 C90 84 78 88 64 96" stroke-width="5.2" />
+            <path d="M100 74 C110 84 122 88 136 96" stroke-width="5.2" />
+            <path d="M82 86 C76 78 72 70 70 60" stroke-width="3.4" />
+            <path d="M78 88 C68 90 60 96 52 104" stroke-width="3.4" />
+            <path d="M64 96 C58 104 56 114 54 124" stroke-width="3.2" />
+            <path d="M64 96 C56 96 48 98 40 102" stroke-width="3" />
+            <path d="M118 86 C124 78 128 70 130 60" stroke-width="3.4" />
+            <path d="M122 88 C132 90 140 96 148 104" stroke-width="3.4" />
+            <path d="M136 96 C142 104 144 114 146 124" stroke-width="3.2" />
+            <path d="M136 96 C144 96 152 98 160 102" stroke-width="3" />
+          </g>
+          <g class="lt-leaves" fill="var(--verde)">
+            <circle cx="70" cy="60" r="4.6" class="lt-leaf" style="animation-delay: 0s;" />
+            <circle cx="52" cy="104" r="4.6" class="lt-leaf" style="animation-delay: 0.12s;" />
+            <circle cx="54" cy="124" r="4.6" class="lt-leaf" style="animation-delay: 0.24s;" />
+            <circle cx="40" cy="102" r="4.6" class="lt-leaf" style="animation-delay: 0.36s;" />
+            <circle cx="130" cy="60" r="4.6" class="lt-leaf" style="animation-delay: 0.48s;" />
+            <circle cx="148" cy="104" r="4.6" class="lt-leaf" style="animation-delay: 0.6s;" />
+            <circle cx="146" cy="124" r="4.6" class="lt-leaf" style="animation-delay: 0.72s;" />
+            <circle cx="160" cy="102" r="4.6" class="lt-leaf" style="animation-delay: 0.84s;" />
+            <circle cx="60" cy="72" r="3" fill="var(--verdeClaro)" class="lt-leaf" style="animation-delay: 0.3s;" />
+            <circle cx="44" cy="116" r="3" fill="var(--verdeClaro)" class="lt-leaf" style="animation-delay: 0.42s;" />
+            <circle cx="140" cy="72" r="3" fill="var(--verdeClaro)" class="lt-leaf" style="animation-delay: 0.54s;" />
+            <circle cx="156" cy="116" r="3" fill="var(--verdeClaro)" class="lt-leaf" style="animation-delay: 0.66s;" />
+          </g>
+        </svg>
+      </div>
+      <h1>Seu nariz filtra o ar.<br/><span class="verde">As árvores filtram a cidade.</span></h1>
+      <p class="sub">Uma ação pela saúde respiratória e por um <b>Recife mais verde</b>.</p>
+    </header>
+
+    <!-- DADOS -->
+    <section class="dados">
+      <div class="dado reveal in">
+        <div class="numero">3 em cada 10</div>
+        <div class="desc">brasileiros têm rinite.<br/>No Nordeste, é ainda maior.</div>
+      </div>
+      <div class="dado reveal in" style="transition-delay: 120ms;">
+        <div class="numero">21 mil litros</div>
+        <div class="desc">de ar filtrados pelo nariz por dia.<br/>Poluição causa inflamação nasal.</div>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <div class="info">
+      <div class="it"><div class="lbl">📅 Data</div><div class="val">27/06/2026<br/>sábado</div></div>
+      <div class="sep"></div>
+      <div class="it"><div class="lbl">🕘 Horário</div><div class="val">9h às 11h</div></div>
+      <div class="sep"></div>
+      <div class="it"><div class="lbl">📍 Local</div><div class="val">Av. Rio Branco<br/>Recife Antigo</div></div>
+    </div>
+
+    <!-- PARALLEL CARDS -->
+    <section class="par">
+      <div class="card reveal in">
+        <div class="ic">👃</div>
+        <h3>Seu filtro natural</h3>
+        <p>O nariz aquece, umidifica e limpa o ar que você respira. Respirar pela boca tira essa proteção e favorece ressecamento, inflamação nasal e infecções.</p>
+      </div>
+      <div class="card azul reveal in" style="transition-delay: 80ms;">
+        <div class="ic">🌳</div>
+        <h3>O filtro da cidade</h3>
+        <p>As árvores limpam o ar, seguram a poluição e amenizam o calor. Menos partículas de poluição no ar significam menos inflamação nasal.</p>
+      </div>
+    </section>
+
+    <!-- BODY -->
+    <section class="body">
+      <div class="reveal in">
+        <p class="lead">O nariz só trabalha bem se o ar também for bom.</p>
+        <p>Por isso, cuidar da sua respiração nasal e cuidar do ar que você respira são, no fundo, a mesma coisa. Cada árvore plantada é mais qualidade de vida para as próximas gerações.</p>
+      </div>
+    </section>
+
+    <!-- PLANTIO -->
+    <section class="plant">
+      <div class="reveal in">
+        <div class="tag">🌱 Plantio no Recife Antigo</div>
+        <h3>Transformamos conscientização em ação.</h3>
+        <p class="plant-text">Em parceria com a Prefeitura e a Secretaria de Meio Ambiente, plantamos espécies que são identidade do Nordeste:</p>
+        <div class="arvores">
+          <span class="chip">🌳 Pau-brasil</span>
+          <span class="chip">🌰 Cajueiro</span>
+        </div>
+        <p class="quote">Quem cuida da respiração também precisa cuidar do ar que o mundo respira.</p>
+      </div>
+    </section>
+
+    <!-- GESTOS -->
+    <section class="gestos">
+      <p class="gtitle">Pequenas atitudes, grande impacto</p>
+      <div class="grow reveal in">
+        <div class="gi">👃</div>
+        <div><h4>Respire pelo nariz</h4><span>Acordado, dormindo e no exercício.</span></div>
+      </div>
+      <div class="grow reveal in" style="transition-delay: 60ms;">
+        <div class="gi">💧</div>
+        <div><h4>Lave o nariz com soro</h4><span>Limpa e hidrata as vias aéreas.</span></div>
+      </div>
+      <div class="grow reveal in" style="transition-delay: 120ms;">
+        <div class="gi">🌳</div>
+        <div><h4>Plante e proteja uma árvore</h4><span>É filtro de ar para a cidade toda.</span></div>
+      </div>
+      <div class="grow reveal in" style="transition-delay: 180ms;">
+        <div class="gi">❤️</div>
+        <div><h4>Reduza fumaça e poeira</h4><span>Ambientes ventilados respiram melhor.</span></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="selo">Respire pelo nariz.<br/><span class="verde">Plante o futuro.</span> 🌿</div>
+      <small>Registre, compartilhe e marque <b>#RespirarÉViver</b></small>
+      <button class="share" onclick="compartilhar()"><span>Compartilhar</span> ↗</button>
+      <div class="fb" id="feedback"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="sig">
+      <div class="real">Realização</div>
+      <div class="orgs">Academia Brasileira de Rinologia · ABORL-CCF · ASSOESPE</div>
+      <div class="gov">Secretaria de Meio Ambiente · Prefeitura do Recife</div>
+    </footer>
+  </div>
+
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Share function
+    function compartilhar() {
+      const texto = "Seu nariz filtra o ar. As árvores filtram a cidade. Respire bem, cuide do ar de Recife 🌿 #RespirarÉViver";
+      const pageUrl = window.location.href;
+      const feedback = document.getElementById('feedback');
+
+      if (navigator.share) {
+        navigator.share({
+          title: "Respirar é Viver",
+          text: texto,
+          url: pageUrl
+        }).catch(err => console.log('Share cancelled'));
+      } else {
+        const whatsappUrl = "https://wa.me/?text=" + encodeURIComponent(texto + " " + pageUrl);
+        window.open(whatsappUrl, '_blank');
+        feedback.textContent = "Abrindo o WhatsApp…";
+        setTimeout(() => feedback.textContent = "", 2500);
+      }
+    }
+  </script>
+</body>
+</html>
